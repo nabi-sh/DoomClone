@@ -25,7 +25,7 @@ public class CameraControl : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.E))
         {    
             lookingDirection  = new Ray(transform.position, transform.forward);
-            if(Physics.Raycast(lookingDirection, out RaycastHit interactableHit, interactionDistance, interactionLayer))
+            if(Physics.Raycast(lookingDirection, out RaycastHit interactableHit, interactionDistance))
             {
                 interactableHit.collider.gameObject.TryGetComponent(out IInteractable interactable);
                 if (interactable != null)
